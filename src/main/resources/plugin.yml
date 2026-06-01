@@ -3,7 +3,7 @@ version: '${version}'
 main: dev.playersessionlog.PlayerSessionLog
 api-version: '1.21'
 description: Logs player sessions and shows login history on join.
-author: Server Admin
+author: wumato
 
 commands:
   psl:
