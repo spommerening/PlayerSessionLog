@@ -1,0 +1,55 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"   # triggers on v1.0.0, v1.2.3, etc.
+
+permissions:
+  contents: write   # required to create a GitHub Release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 25 (Paper API toolchain)
+        uses: actions/setup-java@v4
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+
+      - name: Set up Java 21 (Gradle runtime)
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: gradle
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Build
+        run: ./gradlew clean jar --no-daemon
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="${GITHUB_REF_NAME}"          # e.g. v1.0.0
+          JAR=$(ls build/libs/PlayerSessionLog-*.jar)
+
+          gh release create "$VERSION" "$JAR" \
+            --title "PlayerSessionLog $VERSION" \
+            --notes "## Installation
+
+          1. Download \`$(basename $JAR)\` below.
+          2. Drop it into your server's \`plugins/\` folder.
+          3. Start or restart the Paper server.
+
+          **Requires:** Paper 26.1.2 (Minecraft 1.21.2), Java 25+
+
+          See [README](https://github.com/${{ github.repository }}/blob/main/README.md) for full documentation."
