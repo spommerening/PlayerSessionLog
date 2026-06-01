@@ -1,0 +1,21 @@
+name: PlayerSessionLog
+version: '${version}'
+main: dev.playersessionlog.PlayerSessionLog
+api-version: '1.21'
+description: Logs player sessions and shows login history on join.
+author: Server Admin
+
+commands:
+  psl:
+    description: PlayerSessionLog management command
+    usage: /psl <reload|history [player]>
+    permission: playersessionlog.admin
+    aliases: [sessionlog]
+
+permissions:
+  playersessionlog.admin:
+    description: Access to /psl commands
+    default: op
+  playersessionlog.history.self:
+    description: Player can see own session history on login
+    default: true

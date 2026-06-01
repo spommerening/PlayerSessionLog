@@ -1,0 +1,28 @@
+# =============================================
+# PlayerSessionLog Configuration
+# =============================================
+
+# Maximum number of history entries shown to the player on login
+# Value: 1-20 (default: 10, like Unix 'last')
+max-history-entries: 10
+
+# Delay in ticks before the login message is sent (20 ticks = 1 second)
+# Minimum 1 tick to ensure the player is fully loaded
+login-message-delay-ticks: 20
+
+# Name of the log file (always located in plugins/PlayerSessionLog/)
+log-filename: "session.log"
+
+# Timestamp format for log entries (Java DateTimeFormatter pattern)
+timestamp-format: "yyyy-MM-dd HH:mm:ss"
+
+# Timezone for timestamps (Java ZoneId, e.g. "Europe/Berlin", "UTC")
+timezone: "Europe/Berlin"
+
+# Enable debug output in the server console
+debug: false
+
+# In-game history message formatting
+history-header: "&8&m----&r &6Your last sessions &8&m----"
+history-footer: "&8&m-----------------------------"
+no-history-message: "&7No previous sessions found."

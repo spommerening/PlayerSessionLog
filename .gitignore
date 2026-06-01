@@ -1,0 +1,33 @@
+# Build output
+build/
+
+# Gradle cache and metadata
+.gradle/
+
+# Gradle wrapper JARs are committed, but not the extracted distributions
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE – IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# IDE – Eclipse
+.classpath
+.project
+.settings/
+bin/
+
+# IDE – VS Code
+.vscode/
+
+# OS artefacts
+.DS_Store
+Thumbs.db
+
+# Local plugin test server (common pattern: drop a Paper server next to the project)
+server/
+run/
+test-server/
